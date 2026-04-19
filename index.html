@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smart Sorter App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Smart Sorter</h1>
+            <div class="status-badge active">
+                <span class="status-dot"></span> Active
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-content">
+            <!-- Dashboard Screen -->
+            <section id="dashboard" class="screen active-screen">
+                <div class="card highlight-card plastic-theme">
+                    <div class="card-header">
+                        <h2>Last Detected</h2>
+                        <span class="time"><i data-feather="clock"></i> Just now</span>
+                    </div>
+                    <div class="object-display">
+                        <i data-feather="box" class="large-icon"></i>
+                        <h3>Plastic Bottle</h3>
+                        <p>Confidence: 98%</p>
+                    </div>
+                </div>
+
+                <div class="recent-events">
+                    <h3>Recent Activity</h3>
+                    <div class="event-list">
+                        <div class="event-item">
+                            <div class="event-icon metal-icon"><i data-feather="tool"></i></div>
+                            <div class="event-details">
+                                <h4>Soda Can</h4>
+                                <span>2 mins ago</span>
+                            </div>
+                            <div class="event-type metal-text">Metal</div>
+                        </div>
+                        <div class="event-item">
+                            <div class="event-icon paper-icon"><i data-feather="file-text"></i></div>
+                            <div class="event-details">
+                                <h4>Cardboard Box</h4>
+                                <span>15 mins ago</span>
+                            </div>
+                            <div class="event-type paper-text">Paper</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slots Screen -->
+            <section id="slots" class="screen">
+                <h2 class="section-title">Slot Status</h2>
+                
+                <div class="card slot-card">
+                    <div class="slot-header">
+                        <div class="slot-info">
+                            <div class="icon-wrapper plastic-bg"><i data-feather="box"></i></div>
+                            <h3>Plastic</h3>
+                        </div>
+                        <span class="percentage">75%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar plastic-bg" style="width: 75%;"></div>
+                    </div>
+                     <p class="slot-desc">15/20 items capacity</p>
+                </div>
+
+                <div class="card slot-card">
+                    <div class="slot-header">
+                        <div class="slot-info">
+                            <div class="icon-wrapper metal-bg"><i data-feather="tool"></i></div>
+                            <h3>Metal</h3>
+                        </div>
+                        <span class="percentage">40%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar metal-bg" style="width: 40%;"></div>
+                    </div>
+                    <p class="slot-desc">8/20 items capacity</p>
+                </div>
+
+                <div class="card slot-card">
+                    <div class="slot-header">
+                        <div class="slot-info">
+                            <div class="icon-wrapper paper-bg"><i data-feather="file-text"></i></div>
+                            <h3>Paper</h3>
+                        </div>
+                        <span class="percentage">90%</span>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar paper-bg" style="width: 90%;"></div>
+                    </div>
+                    <p class="slot-desc">18/20 items capacity</p>
+                </div>
+            </section>
+
+            <!-- Statistics Screen -->
+            <section id="statistics" class="screen">
+                <h2 class="section-title">Sorting Analytics</h2>
+                
+                <div class="card chart-card">
+                    <h3>Distribution by Material</h3>
+                    <div class="chart-container">
+                        <canvas id="materialsChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i data-feather="target"></i>
+                        <span class="stat-value">41</span>
+                        <span class="stat-label">Total Items</span>
+                    </div>
+                    <div class="stat-box">
+                        <i data-feather="check-circle"></i>
+                        <span class="stat-value">99%</span>
+                        <span class="stat-label">Accuracy</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="dashboard">
+                <i data-feather="home"></i>
+                <span>Home</span>
+            </button>
+            <button class="nav-item" data-target="slots">
+                <i data-feather="grid"></i>
+                <span>Slots</span>
+            </button>
+            <button class="nav-item" data-target="statistics">
+                <i data-feather="pie-chart"></i>
+                <span>Stats</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
